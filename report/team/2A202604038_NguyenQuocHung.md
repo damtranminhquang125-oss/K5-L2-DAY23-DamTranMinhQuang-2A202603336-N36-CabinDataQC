@@ -16,7 +16,7 @@ Tôi phụ trách **Vai trò D — Soát hồ sơ nộp**, kiểm chéo phần s
    - Chạy lại trên `lo/CAB-B01`: sinh đúng **`78` cờ** (`29 hoso`, `24 dms`, `25 oms` với `10` OMS mức cao), đối chiếu từng dòng **trùng khớp 100% (0 dòng lệch)** với [`ket-qua/report_CAB-B01.csv`](../../ket-qua/report_CAB-B01.csv).
 3. **Soát chéo [`ket-qua/issue_list.csv`](../../ket-qua/issue_list.csv) và [`report/team/group_report.md`](group_report.md):**
    - Kiểm tra đủ **`36` issue (`I-001`–`I-036`)** (> mức tối thiểu 20 cờ): `31` lỗi thật, `5` ca hợp lệ (`I-015`–`I-019`); bao phủ đủ **`10/10` cờ OMS mức cao** (`trung_ghe`, `tre_ghe_lai`, `thieu_thuoc_tinh`, `3 × thieu_mat_na`, `mat_na_phu_tay`, `pose_occ_out`, `pose_thieu_scope`, `thieu_pose`); toàn bộ `27` đường dẫn ảnh PNG minh chứng trong `ket-qua/issue/` đều tồn tại hợp lệ.
-   - Đối chiếu số liệu Ô 4 tại `report/team/group_report.md` (`78` cờ, `39` mức cao, `31/36` lỗi thật, `0` mẫu ngoài cờ, quyết định **`Hold`** dẫn cụ thể `I-001`–`I-035`) khớp hoàn toàn với report và issue list.
+   - Đối chiếu số liệu Ô 4 tại `report/team/group_report.md` (`78` cờ, `39` mức cao, `31/36` lỗi thật, `0` mẫu ngoài cờ, quyết định **`Hold`** và issue `I-001`–`I-036`) khớp với report và issue list.
 4. **Hoàn thiện quy tắc nhờ AI tại [`ket-qua/prompt_ai.md`](../../ket-qua/prompt_ai.md):**
    - Viết đủ prompt 4 phần bám chuẩn `src/cabin_chuan.py` (không dán ảnh mặt/video), chạy kiểm thử thật trên **5 ca sai cố ý (`S1–S5` → `5/5` cờ)** và **5 ca đúng (`D1–D5` → `0/5` cờ)** cho quy tắc `ear_vs_nhan`, kèm 3 điểm chỉnh sửa code AI (ngưỡng theo clip `45%` median EAR, lọc `occluded`/`outside`, gộp cờ trùng 2 mắt) và đối chiếu thực tế với `I-023`, `I-024`.
 5. **Checklist các điểm thiếu đã phát hiện để nhắc nhóm xử lý trước giờ nộp:**
