@@ -1,0 +1,53 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,cab_2006.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,Le_Thi_Hoa_dms02.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
+dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,dòng 6: eyes_closed 6 frame
+oms,2,ann=10;13,trung_ghe,cao,Bài 1,"ghế S3: ['adult', 'adult']"
+oms,5,ann=29,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,6,ann=32,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2018.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012: đã rút
+hoso,cab_2030.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015: thiếu tick lien_he
+hoso,cab_2046.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012: đã rút
+hoso,cab_2048.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015: thiếu tick lien_he
+hoso,cab_2062.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015: thiếu tick lien_he
+hoso,cab_2071.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật không có consent_id
+hoso,cab_2092.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012: đã rút
+hoso,cab_2094.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012: đã rút
+hoso,cab_2097.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012: đã rút
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015: thiếu tick lien_he
+hoso,cab_2119.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012: đã rút
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,dữ liệu synthetic nằm trong tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,dữ liệu synthetic nằm trong tập test
+hoso,P003,split,ro_ri_nguoi,cao,Ô 3,person_id xuất hiện ở cả train và test
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang × nang_gat: 0 clip thật < mục tiêu 5
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang × ham: 3 clip thật < mục tiêu 5
+hoso,ma_tran,khong|ham,o_thieu,tb,Ô 1,ô khong × ham: 0 clip thật < mục tiêu 5
+dms,cab_9001,156-213,su_kien_vs_frame,tb,DMS,dòng 2: yawn chỉ khớp 0/58 frame
+dms,cab_9001,56-113,frame_thieu_su_kien,tb,DMS,"đoạn mouth=yawn dài 58 frame, không có sự kiện yawn phủ đủ một nửa"
+dms,cab_9002,80-123,frame_thieu_su_kien,tb,DMS,"đoạn eye=closed dài 44 frame, không có sự kiện eyes_closed phủ đủ một nửa"
+dms,cab_9003,100-239,frame_thieu_su_kien,tb,DMS,"đoạn gaze=phone dài 140 frame, không có sự kiện phone phủ đủ một nửa"
+dms,cab_9004,53-53,su_kien_vs_frame,tb,DMS,dòng 6: eyes_closed có frame eye=open
+dms,cab_9004,142-159,su_kien_vs_frame,tb,DMS,dòng 7: eyes_closed có frame eye=open
+dms,cab_9004,142-159,ear_vs_nhan,tb,DMS × Bài 3,"EAR thấp khi eye=open ở matphai, mattrai"
+dms,cab_9002,160-190,dao_trai_phai,tb,Bài 3,trái/phải theo ảnh bị đảo: mắt
+dms,cab_9002,160-190,dao_trai_phai,tb,Bài 3,trái/phải theo ảnh bị đảo: lông mày
+dms,cab_9003,40-49,trung_point_id,tb,Bài 3,trùng Point ID: point 20 (F1)
+dms,cab_9003,300-310,occ_va_out,tb,Bài 3,điểm vừa Occluded vừa Outside: điểm vừa Occluded vừa Outside
+oms,3,ann=19,thieu_mat_na,cao,Bài 2,ann=19 belt=fastened nhưng ghế S4 không có mặt nạ diagonal
+oms,8,ann=43,thieu_mat_na,cao,Bài 2,ann=43 belt=fastened nhưng ghế S1 không có mặt nạ diagonal
+oms,9,ann=48;49,mat_na_phu_tay,cao,Bài 2,cổ tay Visible (pose 10) nằm trong mặt nạ diagonal ann=49
+oms,13,ann=73,thieu_mat_na,cao,Bài 2,ann=73 belt=fastened nhưng ghế S4 không có mặt nạ diagonal
+oms,10,ann=54,pose_dao_lr,tb,Bài 4,x(7) phải nhỏ hơn x(6) theo trái/phải trên ảnh
+oms,10,ann=54,pose_dao_lr,tb,Bài 4,x(13) phải nhỏ hơn x(12) theo trái/phải trên ảnh
+oms,12,ann=69,pose_thieu_scope,cao,Bài 4,chỉ có 5/17 điểm Visible nhưng scope không phải UNCERTAIN_SCOPE
+dms,cab_9002,,lech_kich_ban,tb,DMS × kịch bản,kỳ vọng {'eyes_closed': 2}; đã gán {'eyes_closed': 1}
+dms,cab_9004,,lech_kich_ban,tb,DMS × kịch bản,kỳ vọng {'eyes_closed': 1}; đã gán {'eyes_closed': 2}
+oms,1,ann=4,ghe_tre_khong_tre,thap,Bài 1,child_seat ann=4 seat=S3 không có person age=child cùng ghế
+oms,2,ann=13,seat_theo_hong,tb,Bài 1 × Bài 4,seat=S3 nhưng trung điểm hông thuộc S4
+oms,3,ann=19,seat_theo_hong,tb,Bài 1 × Bài 4,seat=S4 nhưng trung điểm hông thuộc S5
+oms,13,ann=73,belt_khong_can_cu,thap,Bài 1,belt=fastened nhưng không có vai nào Visible
+oms,15,ann=83,ghe_tre_khong_tre,thap,Bài 1,child_seat ann=83 seat=S4 không có person age=child cùng ghế
+oms,16,ann=88,ghe_tre_khong_tre,thap,Bài 1,child_seat ann=88 seat=S3 không có person age=child cùng ghế
+dms,cab_9004,260-260,diem_ngoai_hop,tb,Bài 3,điểm ngoài hộp mặt: 12
+dms,cab_9001,150-151,nhay_diem,tb,Bài 3,skeleton mattrai có điểm dịch chuyển >10% bề rộng mặt

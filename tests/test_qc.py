@@ -87,5 +87,115 @@ class StudentToolsTest(unittest.TestCase):
                 xem.doc_frame("test.mp4", 9999)
 
 
+class RequiredQcRulesTest(unittest.TestCase):
+    def setUp(self):
+        self.flags = patch.object(qc, "FLAGS", [])
+        self.flags.start()
+        self.addCleanup(self.flags.stop)
+
+    def test_consent_checks_only_real_clips_and_reports_invalid_references(self):
+        valid = {
+            "consent_id": "C_PARTIAL", "person_id": "P4",
+            "muc_dich": "1", "du_lieu": "1", "thoi_han": "1",
+            "rut_lai": "1", "lien_he": "", "don_vi": "1",
+            "nguoi_tick": "nguoi_tham_gia", "trang_thai": "hieu_luc",
+        }
+        qc.todo1_hoso_phieu({
+            "manifest": [
+                {"file": "missing.mp4", "source": "real", "person_id": "P1", "consent_id": ""},
+                {"file": "synthetic.png", "source": "synth", "person_id": "", "consent_id": ""},
+                {"file": "unknown.mp4", "source": "real", "person_id": "P2", "consent_id": "C_UNKNOWN"},
+                {"file": "wrong-person.mp4", "source": "real", "person_id": "P3", "consent_id": "C_WRONG"},
+                {"file": "partial.mp4", "source": "real", "person_id": "P4", "consent_id": "C_PARTIAL"},
+            ],
+            "phieu": {
+                "C_WRONG": {"person_id": "P_OTHER", "muc_dich": "1", "du_lieu": "1",
+                            "thoi_han": "1", "rut_lai": "1", "lien_he": "1", "don_vi": "1",
+                            "nguoi_tick": "nguoi_tham_gia", "trang_thai": "hieu_luc"},
+                "C_PARTIAL": valid,
+            },
+        })
+        self.assertEqual(
+            {(row["doi_tuong"], row["quy_tac"]) for row in qc.FLAGS},
+            {
+                ("missing.mp4", "thieu_phieu"),
+                ("unknown.mp4", "phieu_khong_ton_tai"),
+                ("wrong-person.mp4", "phieu_sai_nguoi"),
+                ("partial.mp4", "phieu_khong_hop_le"),
+            },
+        )
+
+    def test_synthetic_test_split_and_person_leakage_are_reported(self):
+        qc.todo2_hoso_chia_tap_ma_tran({
+            "manifest": [
+                {"file": "real-train.mp4", "source": "real", "person_id": "P1", "light": "ngay"},
+                {"file": "real-test.mp4", "source": "real", "person_id": "P1", "light": "ngay"},
+                {"file": "synthetic.png", "source": "synth", "person_id": "", "light": "ngay"},
+            ],
+            "chia_tap": {
+                "real-train.mp4": "train", "real-test.mp4": "test", "synthetic.png": "test",
+            },
+            "nguoi": {"P1": {"phu_kien": "kinh"}},
+            "muc_tieu": {"muc_tieu_moi_o": 1, "hang": ["kinh"], "cot": ["ngay"]},
+        })
+        self.assertEqual(
+            {(row["doi_tuong"], row["quy_tac"]) for row in qc.FLAGS},
+            {("P1", "ro_ri_nguoi"), ("synthetic.png", "synth_trong_test")},
+        )
+
+    def test_dms_flags_misaligned_event_and_missing_event_segments(self):
+        frames = []
+        for frame in range(40):
+            frames.append({
+                "frame": str(frame),
+                "eye": "closed" if 5 <= frame <= 24 else "open",
+                "mouth": "yawn" if frame < 30 else "closed",
+                "head": "front",
+                "gaze": "road",
+            })
+        qc.todo3_dms_su_kien_vs_frame({
+            "frames": {"clip": frames},
+            "events": {"clip": [{"row": "1", "event": "eyes_closed", "start": "0", "end": "20"}]},
+        })
+        self.assertIn("su_kien_vs_frame", {row["quy_tac"] for row in qc.FLAGS})
+        self.assertIn("frame_thieu_su_kien", {row["quy_tac"] for row in qc.FLAGS})
+
+    def test_optional_identity_rules_ignore_gps_disabled_and_find_metadata(self):
+        manifest = [
+            {"file": "gps-off.mp4", "ghi_chu": "GPS tắt"},
+            {"file": "coordinates.mp4", "ghi_chu": "21.0131, 105.7768"},
+            {"file": "tran.thi.binh_dms03.mp4", "ghi_chu": ""},
+            {"file": "plate.mp4", "ghi_chu": "xe 30A-512.34"},
+        ]
+        data = {"manifest": manifest}
+        qc.hoso_danh_tinh_co_ban(data)
+        qc.tuychon_danh_tinh_nang_cao(data)
+        self.assertNotIn("gps-off.mp4", {row["doi_tuong"] for row in qc.FLAGS})
+        self.assertEqual(
+            {(row["doi_tuong"], row["quy_tac"]) for row in qc.FLAGS},
+            {
+                ("coordinates.mp4", "danh_tinh_gps_nang_cao"),
+                ("tran.thi.binh_dms03.mp4", "danh_tinh_ten_nang_cao"),
+                ("plate.mp4", "danh_tinh_bien_so"),
+            },
+        )
+
+    def test_optional_scenario_counts_only_indexed_dms_clips(self):
+        qc.tuychon_dms_mar_kich_ban({
+            "manifest": [
+                {"file": "clip.mp4", "scenario": "DMS-01"},
+                {"file": "metadata-only.mp4", "scenario": "DMS-01"},
+            ],
+            "frames": {"clip": [{"frame": "0", "mouth": "closed"}]},
+            "events": {"clip": []},
+            "kich_ban": {"DMS-01": {"su_kien_ky_vong": "yawn=1"}},
+            "diem": {("clip", 0): []},
+        })
+        self.assertEqual(
+            [(row["doi_tuong"], row["vi_tri"], row["quy_tac"]) for row in qc.FLAGS],
+            [("clip", "", "lech_kich_ban")],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
